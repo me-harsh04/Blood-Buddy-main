@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connect With Us | Blood Buddy</title>
+  <link rel="icon" href="./Images/bb_logo(black).png" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #fafafa;
+      color: #333;
+    }
+
+    /* Header */
+    header {
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+    }
+
+    .header-logo img {
+      height: 50px;
+    }
+
+    .header-list ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+    .header-list ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .header-list ul li a:hover {
+      color: #e63946;
+    }
+
+    /* Main Contact Section */
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+    }
+
+    .contact-box {
+      display: flex;
+      flex-wrap: wrap;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .left {
+      flex: 1;
+      background: url('./Images/contact-bg.jpg') center/cover no-repeat;
+      min-height: 350px;
+    }
+
+    .right {
+      flex: 1;
+      padding: 40px;
+    }
+
+    .right h2 {
+      color: #e63946;
+      font-size: 26px;
+      margin-bottom: 20px;
+    }
+
+    .field {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .field:focus {
+      border-color: #e63946;
+      box-shadow: 0 0 5px rgba(230, 57, 70, 0.3);
+    }
+
+    textarea.field {
+      resize: none;
+      height: 100px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #e63946;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #b91d2d;
+    }
+
+    /* Footer */
+    footer {
+      background: #111;
+      color: #fff;
+      text-align: center;
+      padding: 40px 20px;
+      position: relative;
+    }
+
+    footer h3 {
+      margin-bottom: 15px;
+      color: #e63946;
+      font-size: 22px;
+    }
+
+    footer p {
+      max-width: 700px;
+      margin: 0 auto 25px;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .socials ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .socials ul li a {
+      color: #fff;
+      font-size: 20px;
+      transition: 0.3s;
+    }
+
+    .socials ul li a:hover {
+      color: #e63946;
+    }
+
+    .siteFooterBar {
+      background: #000;
+      padding: 10px 0;
+      font-size: 14px;
+      color: #bbb;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 768px) {
+      .contact-box {
+        flex-direction: column;
+      }
+
+      .left {
+        height: 200px;
+      }
+
+      nav ul {
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <div class="header-logo">
+        <img src="./Images/bb_logo(black).png" alt="Logo">
+      </div>
+      <div class="header-list">
+        <ul>
+          <li><a href="help.html">Get Help</a></li>
+          <li><a href="donate.html">Donate</a></li>
+          <li><a href="index.html#vol-sect">Volunteer</a></li>
+          <li><a href="index.html#about-us">About Us</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="contact-box">
+        <div class="left"></div>
+        <div class="right">
+          <h2>Connect With Us</h2>
+          <form id="contactForm">
+            <input type="text" class="field" id="name" placeholder="Your Name" required>
+            <input type="email" class="field" id="email" placeholder="Your Email" required>
+            <input type="tel" class="field" id="phone" placeholder="Phone (optional)">
+            <textarea class="field" id="message" placeholder="Your Message" required></textarea>
+            <button type="submit" class="btn">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <h3>JOIN OUR CAUSE</h3>
+      <p>Donating blood or platelets can be intimidating — but it saves lives. Join Blood Buddy to make a difference today!</p>
+      <div class="socials">
+        <ul>
+          <li><a href="https://www.facebook.com/Mr.Harsh04" target="_blank"><i class="fab fa-facebook"></i></a></li>
+          <li><a href="https://www.instagram.com/me.harsh_04/?hl=en" target="_blank"><i class="fab fa-instagram"></i></a></li>
+          <li><a href="https://en.wikipedia.org/wiki/Nitish_Kumar" target="_blank"><i class="fas fa-globe"></i></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="siteFooterBar">
+      <div class="foot">2025 © All rights reserved. Blood Buddy</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !email || !message) {
+        alert("Please fill all required fields.");
+        return;
+      }
+
+      alert(`Thank you, ${name}! Your message has been received.`);
+      document.getElementById("contactForm").reset();
+    });
+  </script>
+</body>
+</html>

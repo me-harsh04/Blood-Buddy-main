@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard — Blood Buddy</title>
+
+  <link rel="icon" href="./Images/bb_logo(black).png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="logo" href="index.html">
+        <img src="./Images/bb_logo(black).png" alt="Blood Buddy logo" />
+        <span class="brand">Blood Buddy</span>
+      </a>
+      <div class="nav-actions">
+        <a class="btn ghost" href="donate.html">Donate</a>
+        <button id="logoutBtn" class="btn">Logout</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container dashboard">
+    <aside class="sidebar">
+      <div class="profile-card" id="profileCard">
+        <!-- Filled by JS -->
+      </div>
+
+      <div class="quick-links">
+        <h4>Quick Actions</h4>
+        <ul>
+          <li><button id="openEditProfile" class="link-btn"><i class="fa-solid fa-pen-to-square"></i> Edit Profile</button></li>
+          <li><button id="openAddDonation" class="link-btn"><i class="fa-solid fa-droplet"></i> Add Donation</button></li>
+          <li><button id="openHospitals" class="link-btn"><i class="fa-solid fa-hospital"></i> Hospitals</button></li>
+          <li><button id="openEligibility" class="link-btn"><i class="fa-solid fa-check-circle"></i> Eligibility Check</button></li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="main-panel">
+      <header class="panel-header">
+        <h2>Dashboard</h2>
+        <p class="muted">Overview of your profile, donations and hospitals.</p>
+      </header>
+
+      <section class="cards-grid">
+        <div class="card stat-card">
+          <h3>Total Donations</h3>
+          <div class="stat" id="statTotalDonations">0</div>
+        </div>
+
+        <div class="card stat-card">
+          <h3>Last Donation</h3>
+          <div class="stat" id="statLastDonation">—</div>
+        </div>
+
+        <div class="card stat-card">
+          <h3>Next Eligible</h3>
+          <div class="stat" id="statNextEligible">—</div>
+        </div>
+
+        <div class="card stat-card">
+          <h3>Nearby Hospitals</h3>
+          <div class="stat" id="statHospitalsCount">0</div>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <div class="section-header">
+          <h3>Donation History</h3>
+          <div class="section-actions">
+            <button class="btn" id="addDonationBtn"><i class="fa-solid fa-plus"></i> Add</button>
+            <input id="donationSearch" placeholder="Search notes or date (YYYY-MM-DD)" />
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <table id="donationTable" class="table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Units</th>
+                <th>Notes</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody><!-- filled by JS --></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <div class="section-header">
+          <h3>Hospitals Directory</h3>
+          <div class="section-actions">
+            <button class="btn" id="addHospitalBtn"><i class="fa-solid fa-plus"></i> Add Hospital</button>
+            <input id="hospitalSearch" placeholder="Search hospitals (name/city/contact)" />
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <table id="hospitalsTable" class="table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>City</th>
+                <th>Contact</th>
+                <th>Type</th>
+                <th>Contacted</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody><!-- filled by JS --></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Edit Profile Modal -->
+  <div id="modalEditProfile" class="modal" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="modal-close" data-close>&times;</button>
+      <h3>Edit Profile</h3>
+      <form id="editProfileForm">
+        <label>Full name <input id="pf_name" required /></label>
+        <label>Blood Group
+          <select id="pf_bg">
+            <option value="">Select</option>
+            <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+            <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+          </select>
+        </label>
+        <label>City <input id="pf_city" /></label>
+        <label>Phone <input id="pf_phone" /></label>
+        <div class="modal-actions">
+          <button type="submit" class="btn primary">Save</button>
+          <button type="button" class="btn" data-close>Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Donation Modal -->
+  <div id="modalAddDonation" class="modal" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="modal-close" data-close>&times;</button>
+      <h3>Add Donation</h3>
+      <form id="addDonationForm">
+        <label>Date <input id="don_date" type="date" required /></label>
+        <label>Units <input id="don_units" type="number" min="1" value="1" required /></label>
+        <label>Notes <input id="don_notes" placeholder="e.g., voluntary camp" /></label>
+        <div class="modal-actions">
+          <button class="btn primary" type="submit">Add</button>
+          <button class="btn" type="button" data-close>Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add/Edit Hospital Modal -->
+  <div id="modalHospital" class="modal" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="modal-close" data-close>&times;</button>
+      <h3 id="hospitalModalTitle">Add Hospital</h3>
+      <form id="hospitalForm">
+        <input type="hidden" id="hospital_id" />
+        <label>Name <input id="h_name" required /></label>
+        <label>City <input id="h_city" /></label>
+        <label>Contact <input id="h_contact" /></label>
+        <label>Type <input id="h_type" placeholder="Government / Private / Blood Bank" /></label>
+        <div class="modal-actions">
+          <button class="btn primary" type="submit">Save</button>
+          <button class="btn" type="button" data-close>Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Eligibility Modal -->
+  <div id="modalEligibility" class="modal" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="modal-close" data-close>&times;</button>
+      <h3>Patient Eligibility Checker</h3>
+      <form id="eligForm">
+        <label>Patient Name <input id="elig_name" /></label>
+        <label>Age <input id="elig_age" type="number" min="0" /></label>
+        <label>Weight (kg) <input id="elig_weight" type="number" min="0" /></label>
+        <label>Last Donation Date <input id="elig_last" type="date" /></label>
+        <div class="muted">Rules used: Age ≥18, Weight ≥50 kg, ≥90 days since last donation.</div>
+        <div class="modal-actions">
+          <button class="btn primary" type="submit">Check</button>
+          <button class="btn" type="button" data-close>Close</button>
+        </div>
+      </form>
+
+      <div id="eligResult" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" aria-hidden="true"></div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

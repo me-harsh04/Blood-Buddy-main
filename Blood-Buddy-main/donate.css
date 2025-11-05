@@ -1,0 +1,247 @@
+/* =========================
+   GOOGLE FONTS IMPORTS
+========================= */
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:ital@1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Neuton:ital@1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand+SC&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alegreya+Sans+SC:wght@300&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=NTR&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&display=swap');
+
+/* =========================
+   GLOBAL STYLES
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f6f6f6;
+  font-family: 'Raleway', sans-serif;
+  overflow-x: hidden;
+}
+
+/* =========================
+   HEADER / NAVBAR
+========================= */
+header {
+  background-color: #fff;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 5%;
+}
+
+.header-logo img {
+  width: 70px;
+  height: auto;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.header-logo img:hover {
+  transform: scale(1.05);
+}
+
+.header-list {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+
+.header-list li {
+  list-style: none;
+}
+
+.header-list a {
+  text-decoration: none;
+  color: #111;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.header-list a:hover,
+.header-list a.active {
+  color: #fff;
+  background: #dc143c;
+  padding: 8px 16px;
+  border-radius: 6px;
+}
+
+/* =========================
+   MAIN SECTION
+========================= */
+main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: url('./Images/div.jpg') center/cover no-repeat;
+  padding-top: 120px;
+}
+
+.box {
+  width: 90%;
+  max-width: 550px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.box h2 {
+  background: #dc143c;
+  color: #fff;
+  padding: 16px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: 'Josefin Sans', sans-serif;
+}
+
+.des {
+  list-style: none;
+  padding: 15px 20px;
+}
+
+.des li {
+  margin: 12px 0;
+  background: #fff;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.2rem;
+  transition: all 0.4s ease;
+}
+
+.des li span {
+  background: #dc143c;
+  color: #fff;
+  border-radius: 50%;
+  padding: 4px 9px;
+  margin-right: 10px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.des li:hover {
+  transform: scale(1.05);
+  background: #db7093;
+  color: #fff;
+}
+
+.des li:hover span {
+  background: #fff;
+  color: #db7093;
+}
+
+/* =========================
+   BUTTON
+========================= */
+.text-box {
+  margin: 25px 0;
+}
+
+.hero-btn {
+  text-decoration: none;
+  color: #111;
+  border: 2px solid #dc143c;
+  padding: 12px 30px;
+  font-size: 1.2rem;
+  border-radius: 6px;
+  font-family: 'Patrick Hand SC', cursive;
+  background: #fff;
+  transition: all 0.4s ease;
+}
+
+.hero-btn:hover {
+  background: #dc143c;
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(220, 20, 60, 0.4);
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+  background: #111;
+  color: #fff;
+  text-align: center;
+  padding: 40px 20px 80px;
+  position: relative;
+}
+
+.footer-content h3 {
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: rgb(207, 205, 205);
+  margin-bottom: 10px;
+}
+
+.footer-content p {
+  max-width: 600px;
+  margin: 0 auto 25px;
+  line-height: 1.7;
+  font-size: 18px;
+  color: #999;
+}
+
+.sci {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 20px;
+}
+
+.sci li {
+  list-style: none;
+}
+
+.sci li a {
+  color: #fff;
+  font-size: 28px;
+  transition: all 0.4s ease;
+}
+
+.sci li a:hover {
+  transform: translateY(-10px);
+}
+
+.sci li:nth-child(1) a:hover {
+  color: #3b5998;
+}
+
+.sci li:nth-child(2) a:hover {
+  color: #bc2a8d;
+}
+
+.sci li:nth-child(3) a:hover {
+  color: #f0e68c;
+}
+
+.siteFooterBar {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: #070707;
+  padding: 12px 0;
+}

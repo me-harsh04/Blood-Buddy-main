@@ -1,0 +1,86 @@
+/* dashboard.css — Red & White theme */
+:root{
+  --red:#d62828;
+  --red-dark:#b22222;
+  --muted:#666;
+  --bg:#fff8f8;
+  --card:#fff;
+  --radius:12px;
+  --container-w:1100px;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#fff);color:#222}
+.container{max-width:var(--container-w);margin:0 auto;padding:18px}
+.site-header{padding:10px 0}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit}
+.logo img{height:44px;width:44px;object-fit:contain}
+.brand{font-weight:700}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.btn{padding:8px 12px;border-radius:10px;border:1px solid transparent;cursor:pointer;font-weight:700;text-decoration:none;background:transparent}
+.btn.primary{background:var(--red);color:#fff;border-color:var(--red)}
+.btn.ghost{border:1px solid rgba(214,40,40,0.12);color:var(--red)}
+.btn:hover{transform:translateY(-1px);transition:all .12s ease}
+
+/* Layout */
+.dashboard{display:flex;gap:20px}
+.sidebar{width:280px}
+.main-panel{flex:1}
+
+/* Profile Card */
+.profile-card{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:0 8px 20px rgba(0,0,0,0.06)}
+.profile-card h3{margin:0 0 6px;color:var(--red-dark)}
+.profile-row{display:flex;align-items:center;gap:12px}
+.avatar{height:64px;width:64px;border-radius:12px;background:linear-gradient(135deg,var(--red),#ff6b6b);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:20px}
+.profile-meta{font-size:14px;color:var(--muted)}
+.profile-meta .muted{font-size:13px;color:var(--muted)}
+
+/* Quick links */
+.quick-links{margin-top:16px}
+.quick-links h4{margin:8px 0}
+.link-btn{display:flex;align-items:center;gap:8px;background:transparent;border:none;color:var(--red-dark);cursor:pointer;padding:8px 4px}
+
+/* Cards grid */
+.cards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.stat-card{background:var(--card);padding:14px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.05);text-align:center}
+.stat{font-size:20px;font-weight:800;color:var(--red-dark)}
+
+/* Panels */
+.panel-header{display:flex;align-items:center;justify-content:space-between}
+.panel-section{margin-top:18px}
+.card.table-card{background:var(--card);padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.05)}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.section-actions{display:flex;gap:8px;align-items:center}
+.section-actions input{padding:8px;border-radius:8px;border:1px solid #eee;min-width:200px}
+
+/* Table */
+.table{width:100%;border-collapse:collapse}
+.table thead th{font-weight:700;text-align:left;padding:8px;border-bottom:1px solid #f0f0f0}
+.table tbody td{padding:10px;border-bottom:1px solid #fafafa}
+.table tbody tr:last-child td{border-bottom:0}
+.small-btn{padding:6px 8px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);background:transparent;cursor:pointer}
+
+/* Modal */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.35);padding:12px}
+.modal[aria-hidden="false"]{display:flex}
+.modal-panel{background:var(--card);padding:16px;border-radius:10px;min-width:320px;max-width:560px;box-shadow:0 10px 40px rgba(0,0,0,0.2);position:relative}
+.modal-close{position:absolute;right:12px;top:8px;border:0;background:transparent;font-size:20px;cursor:pointer;color:var(--muted)}
+.modal form label{display:block;margin-bottom:8px;font-size:14px}
+.modal form input, .modal form select{width:100%;padding:8px;border-radius:8px;border:1px solid #eee;margin-top:6px}
+
+/* Toast */
+.toast{position:fixed;right:20px;bottom:20px;background:var(--red);color:#fff;padding:10px 14px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.14);display:none}
+.toast[aria-hidden="false"]{display:block}
+
+/* Small screens */
+@media (max-width:980px){
+  .dashboard{flex-direction:column}
+  .sidebar{width:100%}
+  .cards-grid{grid-template-columns:repeat(2,1fr)}
+  .section-actions input{min-width:140px}
+}
+@media (max-width:600px){
+  .cards-grid{grid-template-columns:repeat(1,1fr)}
+  .section-actions input{min-width:80px}
+}

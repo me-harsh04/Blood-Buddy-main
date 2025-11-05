@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Start Saving Lives — Register</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="./Images/bb_logo(black).png" type="image/png">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome (icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="Register.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="logo" href="index.html" aria-label="Home">
+        <img src="./Images/bb_logo(black).png" alt="Blood Buddy logo" />
+        <span class="brand">Blood Buddy</span>
+      </a>
+
+      <ul class="nav-links" aria-hidden="false">
+        <li><a href="help.html">Get Help</a></li>
+        <li><a href="donate.html">Donate</a></li>
+        <li><a href="index.html#vol-sect">Volunteer</a></li>
+        <li><a href="index.html#about-us">About Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card register-card" aria-labelledby="register-heading">
+      <div class="left">
+        <img src="./Images/regphoto.png" alt="Donate blood illustration" class="hero-img" />
+      </div>
+
+      <div class="right">
+        <h1 id="register-heading">Start Saving Lives</h1>
+        <p class="lead">Create an account to donate, volunteer, or request urgent help.</p>
+
+        <form id="registerForm" novalidate>
+          <label class="field">
+            <span class="label-text">Full name</span>
+            <div class="input-wrap">
+              <i class="fa-solid fa-user icon"></i>
+              <input id="name" name="name" type="text" placeholder="Your full name" required aria-required="true" />
+            </div>
+            <small class="error" id="nameError"></small>
+          </label>
+
+          <label class="field">
+            <span class="label-text">Email</span>
+            <div class="input-wrap">
+              <i class="fa-solid fa-envelope icon"></i>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required aria-required="true" />
+            </div>
+            <small class="error" id="emailError"></small>
+          </label>
+
+          <label class="field">
+            <span class="label-text">Password</span>
+            <div class="input-wrap">
+              <i class="fa-solid fa-lock icon"></i>
+              <input id="password" name="password" type="password" placeholder="Choose a strong password" required aria-required="true" />
+              <button type="button" class="eye-btn" id="togglePwd" aria-label="Show password"><i class="fa-solid fa-eye"></i></button>
+            </div>
+
+            <div class="pw-meter" aria-hidden="false">
+              <div id="pwBar" class="pw-bar"></div>
+            </div>
+            <div class="pw-hint" id="pwHint">Enter a password (min 8 characters)</div>
+            <small class="error" id="passwordError"></small>
+          </label>
+
+          <div class="actions">
+            <button type="submit" class="btn primary" id="createBtn">Create Account</button>
+            <a class="btn ghost" href="index.html" id="skipBtn">Skip</a>
+          </div>
+        </form>
+
+        <div class="alt">
+          Already have an account? <a href="login.html">Log in</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Success Modal -->
+  <div id="successModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      <div class="modal-content">
+        <i class="fa-solid fa-circle-check big-check"></i>
+        <h2>Registration Successful</h2>
+        <p>Your account was created locally. You can now log in or continue exploring.</p>
+        <div class="modal-actions">
+          <a class="btn primary" href="login.html">Go to Login</a>
+          <a class="btn" href="index.html">Go to Home</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="Register.js"></script>
+</body>
+</html>
